@@ -204,7 +204,7 @@ Suggested REVIEW.md additions:
 `test:` lines stay on their finding: they go to `/ccs:implement`, not `REVIEW.md`.
 
 No findings → `No issues found. Checked: <finders run>.`
-`fix first` when any check failed or any 🔴 exists.
+`fix first` when any check failed, here or in CI, or any 🔴 exists.
 No claims to map → `Evidence: none stated`. A UI change with no screenshot or video →
 also add it to `Cannot check`.
 Print the suggestions; never write `REVIEW.md`. Omit the block when it would be empty.
@@ -222,7 +222,8 @@ Outcome: success = review completed · partial = a step could not run (say which
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
 in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
-`git worktree list`, or in a submodule `git rev-parse --show-toplevel`. Name taken → add `-2`.
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
 Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
 field, no secrets, tokens or customer data. Print the path.
 

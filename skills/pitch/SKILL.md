@@ -120,7 +120,8 @@ Outcome: success = gate all pass · partial = files written, gate has fails the 
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
 in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
-`git worktree list`, or in a submodule `git rev-parse --show-toplevel`. Name taken → add `-2`.
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
 Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
 field, no secrets, tokens or customer data. Print the path.
 

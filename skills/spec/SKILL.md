@@ -34,8 +34,8 @@ Ground the spec in what exists. Never describe the current state from memory:
 
 If nothing similar exists, say that explicitly. Do not invent a pattern to mirror.
 
-More than one subsystem → launch 2–3 read-only explorer subagents **in parallel**, each on a
-different one: the closest existing feature, the flow the change cuts through, the tests around
+More than one subsystem, and too much code to read whole → launch 2–3 read-only explorer
+subagents **in parallel**, each on a different one: the closest existing feature, the flow the change cuts through, the tests around
 it. Each returns entry points, the call path with `file:line`, and the 5–10 files that matter.
 Read those files yourself before designing: a summary is a pointer, not a fact.
 No subagent tool → do the same passes one at a time.
@@ -114,7 +114,8 @@ Write the report when the spec is approved or abandoned, not at the gate.
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
 in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
-`git worktree list`, or in a submodule `git rev-parse --show-toplevel`. Name taken → add `-2`.
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
 Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
 field, no secrets, tokens or customer data. Print the path.
 
