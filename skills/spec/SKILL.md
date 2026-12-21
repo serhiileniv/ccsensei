@@ -34,6 +34,16 @@ Ground the spec in what exists. Never describe the current state from memory:
 
 If nothing similar exists, say that explicitly. Do not invent a pattern to mirror.
 
+More than one subsystem, and too much code to read whole → launch 2–3 read-only explorer
+subagents **in parallel**, each on a different one: the closest existing feature, the flow the change cuts through, the tests around
+it. Each returns entry points, the call path with `file:line`, and the 5–10 files that matter.
+Read those files yourself before designing: a summary is a pointer, not a fact.
+No subagent tool → do the same passes one at a time.
+
+Then list what the request leaves open: edge cases, errors, compatibility, performance, scope.
+An answer that would change the whole design → ask now, before drafting. The rest go to
+`Open questions` with a default.
+
 ## Step 2 — write `docs/specs/<slug>.md`
 
 Create the directory if missing. Slug: lowercase, hyphens, no dates.
@@ -56,6 +66,10 @@ What exists today, with file paths. Facts read from the repo, not recollection.
 ## Proposed design
 Concrete. Layouts, formats, APIs, invariants, command tables, file trees.
 A reader must be able to build from this without asking what you meant.
+
+## Alternatives
+Only for a real design choice: the smallest change and the cleaner one, one line each with its
+cost, then which one this spec takes and why. No real choice → omit the section.
 
 ## Acceptance criteria
 - [ ] Checkable statements. Each one either passes or fails.
@@ -99,8 +113,11 @@ Write the report when the spec is approved or abandoned, not at the gate.
 ## Report
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
-at the repo root, and add `.ccs/` to `.git/info/exclude` if missing. One line per field,
-no secrets, tokens or customer data. Print the path.
+in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
+Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
+field, no secrets, tokens or customer data. Print the path.
 
 ```
 ---

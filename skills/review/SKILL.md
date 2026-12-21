@@ -14,7 +14,7 @@ stop reading is worse than none.
 **Read-only.** No edits, no commits, no push, no `gh pr comment` or review. Checks and tests
 may leave their usual caches (`__pycache__`, `.pytest_cache`); any other file a run needs, such
 as a repro script, goes under a `mktemp -d` outside the repo. The only other writes: this
-run's report, and `.ccs/` in `.git/info/exclude`.
+run's report, and `.ccs/` in git's `info/exclude`.
 
 Never approve or block: a human does. Fixes go to `/ccs:implement`.
 
@@ -53,6 +53,11 @@ No `## Checks` → infer them, and run what exists:
 | `.importlinter` / `[tool.importlinter]`, `.dependency-cruiser.*` | `lint-imports` / `npx depcruise src` |
 
 Say `Checks: inferred (no REVIEW.md)`.
+
+**Can't run here.** The user or a rule file forbids local builds or tests, or the toolchain is
+missing → don't run them, in Step 4 either. Take CI's result for the exact head sha:
+`gh pr checks <n>`, or `gh run list --commit <sha>` for a branch. Report it as `CI @ <sha>`.
+Pending, or no run for that sha (unpushed commits) → not a pass: add it to `Cannot check`.
 
 **Phasing out.** Each `REVIEW.md` `## Phasing out` line is `` `<regex>` [in `<path>`] — <use
 instead> ``, run on added lines only:
@@ -175,6 +180,7 @@ Review: <PR #n | branch> vs <base> · <files> files, +<a>/-<d>
 Verdict: fix first | ready for human review
 
 Checks: <n> run, <failed> failed   (or: Checks: inferred (no REVIEW.md), <n> run, <failed> failed)
+  CI @ <sha>: <pass | fail | pending>   ← only for checks not run here
   ✗ <command> — <one line>
 Evidence: <n> claims · <t> tested · <a> artifact · none: <claim>; <claim>
 
@@ -198,7 +204,7 @@ Suggested REVIEW.md additions:
 `test:` lines stay on their finding: they go to `/ccs:implement`, not `REVIEW.md`.
 
 No findings → `No issues found. Checked: <finders run>.`
-`fix first` when any check failed or any 🔴 exists.
+`fix first` when any check failed, here or in CI, or any 🔴 exists.
 No claims to map → `Evidence: none stated`. A UI change with no screenshot or video →
 also add it to `Cannot check`.
 Print the suggestions; never write `REVIEW.md`. Omit the block when it would be empty.
@@ -215,8 +221,11 @@ Outcome: success = review completed · partial = a step could not run (say which
 ## Report
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
-at the repo root, and add `.ccs/` to `.git/info/exclude` if missing. One line per field,
-no secrets, tokens or customer data. Print the path.
+in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
+Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
+field, no secrets, tokens or customer data. Print the path.
 
 ```
 ---

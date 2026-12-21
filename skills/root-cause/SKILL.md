@@ -110,8 +110,11 @@ Outcome: success = root cause found · partial = proximate only · failed = not 
 ## Report
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
-at the repo root, and add `.ccs/` to `.git/info/exclude` if missing. One line per field,
-no secrets, tokens or customer data. Print the path.
+in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
+`git worktree list`. A submodule or a bare repo → `git rev-parse --show-toplevel`; no git → the
+current directory. Name taken → add `-2`.
+Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
+field, no secrets, tokens or customer data. Print the path.
 
 ```
 ---
