@@ -47,9 +47,9 @@ Checklist for what they don't cover: [hackathon](docs/guides/hackathon.md).
 
 ## Reports
 
-Every run writes one file to `.ccs/reports/<skill>/<date>-<slug>.md` at the repo root:
-outcome (`success | partial | failed`), what it used, what it found, what got in the way.
-`.ccs/` goes into `.git/info/exclude`, so reports never show up in a diff.
+Every run writes one file to `.ccs/reports/<skill>/<date>-<slug>.md` in the main checkout,
+even when the run was in a worktree: outcome (`success | partial | failed`), what it used, what it found, what got in the way.
+`.ccs/` goes into git's `info/exclude`, so reports never show up in a diff.
 
 ## Guides
 

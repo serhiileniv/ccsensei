@@ -152,8 +152,10 @@ Outcome: success = queue briefed and every item drafted · partial = some items 
 ## Report
 
 Last step, every run, whatever the outcome: write `.ccs/reports/<skill>/<YYYY-MM-DD>-<slug>.md`
-at the repo root, and add `.ccs/` to `.git/info/exclude` if missing. One line per field,
-no secrets, tokens or customer data. Print the path.
+in the main checkout, never in a linked worktree (it dies with the worktree): the first path of
+`git worktree list`, or in a submodule `git rev-parse --show-toplevel`. Name taken → add `-2`.
+Add `.ccs/` to the file `git rev-parse --git-path info/exclude` names, if missing. One line per
+field, no secrets, tokens or customer data. Print the path.
 
 ```
 ---
